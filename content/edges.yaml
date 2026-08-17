@@ -1,0 +1,1467 @@
+# Typed links between nodes. This file is the graph.
+# rel must be one of the relations declared in book.yaml.
+# Adding edges is the highest-value way to extend this book: the graph
+# becomes more useful superlinearly in edge count.
+
+- from: param-do
+  to: sens-optical-do
+  rel: measured_by
+  confidence: established
+  note: "Modern default. Lifetime-based luminescence quenching; no oxygen consumed, so no flow dependence."
+
+- from: param-do
+  to: sens-clark-do
+  rel: measured_by
+  confidence: established
+  note: "Legacy. Consumes oxygen, so it reads low in stagnant water — a systematic bias in older records."
+
+- from: param-ph
+  to: sens-ph-glass
+  rel: measured_by
+  confidence: established
+  note: "Reference junction is the weak point; fails in service while still passing bench buffer checks."
+
+- from: param-conductivity
+  to: sens-conductivity-cell
+  rel: measured_by
+  confidence: established
+  note: "Inductive cells are effectively fouling-immune, which is why EC is the reference channel."
+
+- from: param-turbidity
+  to: sens-nephelometric-turbidity
+  rel: measured_by
+  confidence: established
+  note: "90-degree scatter. Source wavelength determines whether the unit is NTU or FNU."
+
+- from: param-orp
+  to: sens-orp-electrode
+  rel: measured_by
+  confidence: established
+  note: "Mixed potential against a reference. Only within-site changes are meaningful."
+
+- from: param-nitrate
+  to: sens-uv-spectrophotometer
+  rel: measured_by
+  confidence: established
+  note: "Deep-UV absorbance near 200-220 nm, fitted across multiple wavelengths."
+
+- from: param-nitrate
+  to: sens-ise
+  rel: measured_by
+  confidence: typical
+  note: "Lower cost alternative; interfered with by chloride and bicarbonate."
+
+- from: param-ammonium
+  to: sens-ise
+  rel: measured_by
+  confidence: established
+  note: "Potassium is the classic interferent; good instruments add a compensating K electrode."
+
+- from: param-chlorophyll
+  to: sens-fluorometer
+  rel: measured_by
+  confidence: established
+  note: "Blue excitation near 470 nm, red emission near 685 nm."
+
+- from: param-phycocyanin
+  to: sens-fluorometer
+  rel: measured_by
+  confidence: established
+  note: "Orange excitation near 590 nm for freshwater cyanobacteria."
+
+- from: param-fdom
+  to: sens-fluorometer
+  rel: measured_by
+  confidence: established
+  note: "UV excitation near 365 nm; strongly temperature dependent and must be corrected."
+
+- from: param-pressure
+  to: sens-pressure-transducer
+  rel: measured_by
+  confidence: established
+  note: "Piezoresistive. Zero offset drift and barometric referencing are the characteristic issues."
+
+- from: param-level
+  to: sens-pressure-transducer
+  rel: measured_by
+  confidence: established
+  note: "Hydrostatic depth; requires barometric compensation."
+
+- from: param-level
+  to: sens-ultrasonic-level
+  rel: measured_by
+  confidence: established
+  note: "Time of flight; fooled by foam, steam, and air temperature gradients."
+
+- from: param-flow
+  to: sens-em-flowmeter
+  rel: measured_by
+  confidence: established
+  note: "Requires a full pipe and a conductive fluid."
+
+- from: param-tss
+  to: sens-nephelometric-turbidity
+  rel: measured_by
+  confidence: typical
+  note: "Almost always inferred from turbidity via a site-specific surrogate regression."
+
+- from: param-salinity
+  to: sens-conductivity-cell
+  rel: measured_by
+  confidence: established
+  note: "Salinity is computed from conductivity, temperature and pressure — there is no salinity sensor."
+
+- from: param-co2
+  to: param-ph
+  rel: measured_by
+  confidence: typical
+  note: "In systems with stable alkalinity, pH is a practical continuous proxy for dissolved CO2."
+
+- from: param-h2s
+  to: param-orp
+  rel: measured_by
+  confidence: typical
+  note: "ORP below about -250 mV indicates sulphate reduction; direct sulphide sensors are unreliable in service."
+
+- from: param-nitrite
+  to: sens-uv-spectrophotometer
+  rel: measured_by
+  confidence: typical
+  note: "Some multi-wavelength UV instruments resolve nitrite alongside nitrate."
+
+- from: param-chlorine-residual
+  to: sens-ise
+  rel: measured_by
+  confidence: typical
+  note: "Amperometric probes online; DPD colorimetry as the reference method."
+
+- from: param-temperature
+  to: param-do
+  rel: constrains
+  confidence: established
+  note: "Henry's law: oxygen solubility falls from about 14.6 mg/L at 0 degC to about 8.3 mg/L at 25 degC."
+
+- from: param-temperature
+  to: param-conductivity
+  rel: constrains
+  confidence: established
+  note: "Conductivity rises about 2 percent per degC, which is why specific conductance is standardised to 25 degC."
+
+- from: param-temperature
+  to: param-ph
+  rel: constrains
+  confidence: established
+  note: "Dissociation constants are temperature dependent; electrodes require temperature compensation."
+
+- from: param-temperature
+  to: param-fdom
+  rel: confounds
+  confidence: established
+  note: "fDOM fluorescence falls roughly 1 percent per degC. Uncorrected, this writes an inverted temperature cycle into the record."
+
+- from: param-temperature
+  to: param-h2s
+  rel: correlates_with
+  confidence: typical
+  note: "Sulphide generation accelerates with temperature and detention time."
+
+- from: param-salinity
+  to: param-do
+  rel: constrains
+  confidence: established
+  note: "Full seawater holds roughly 20 percent less oxygen than fresh water at the same temperature."
+
+- from: param-ph
+  to: param-ammonium
+  rel: constrains
+  confidence: established
+  note: "The un-ionised, toxic ammonia fraction rises roughly tenfold per pH unit. Model the fraction, not the concentration."
+
+- from: param-ph
+  to: param-h2s
+  rel: constrains
+  confidence: established
+  note: "The un-ionised, volatile and toxic H2S fraction rises sharply as pH falls."
+
+- from: param-do
+  to: param-ph
+  rel: correlates_with
+  confidence: established
+  note: "Coupled through CO2: photosynthesis raises both, respiration lowers both. They should be in phase."
+
+- from: param-turbidity
+  to: param-nitrate
+  rel: confounds
+  confidence: established
+  note: "Particles scatter light out of the UV beam, which the instrument records as apparent absorbance."
+
+- from: param-fdom
+  to: param-nitrate
+  rel: confounds
+  confidence: established
+  note: "CDOM absorbs across the same deep-UV band as nitrate. This is the dominant interference in fresh water."
+
+- from: param-turbidity
+  to: param-chlorophyll
+  rel: confounds
+  confidence: typical
+  note: "Particles attenuate excitation light and scatter emission, biasing fluorescence."
+
+- from: param-flow
+  to: param-turbidity
+  rel: causes
+  confidence: established
+  note: "Enrichment regime: turbidity is mobilisation-limited and rises with discharge."
+
+- from: param-flow
+  to: param-conductivity
+  rel: causes
+  confidence: established
+  note: "Dilution regime: conductivity is source-limited and falls as discharge rises."
+
+- from: param-chlorophyll
+  to: param-do
+  rel: causes
+  confidence: established
+  note: "Photosynthesis by day and respiration by night; algal biomass sets the diel oxygen amplitude."
+
+- from: param-phycocyanin
+  to: param-chlorophyll
+  rel: correlates_with
+  confidence: typical
+  note: "The ratio is the cyanobacterial dominance indicator — more informative than either alone."
+
+- from: param-nitrate
+  to: param-nitrite
+  rel: precedes
+  confidence: established
+  note: "In the nitrification chain, nitrite is the intermediate that precedes nitrate."
+
+- from: param-ammonium
+  to: param-nitrite
+  rel: precedes
+  confidence: established
+  note: "Ammonia rises first, then nitrite with a lag. That ordering is the biofilter diagnostic."
+
+- from: param-co2
+  to: param-ph
+  rel: causes
+  confidence: established
+  note: "Dissolved CO2 forms carbonic acid, driving pH down."
+
+- from: param-level
+  to: param-flow
+  rel: causes
+  confidence: established
+  note: "Open-channel discharge is derived from stage through a site-specific rating curve."
+
+- from: param-tss
+  to: param-turbidity
+  rel: correlates_with
+  confidence: typical
+  note: "Site-specific surrogate relationship; turbidity responds to particle properties, TSS only to mass."
+
+- from: param-conductivity
+  to: param-salinity
+  rel: causes
+  confidence: established
+  note: "Salinity is derived from conductivity; every conductivity error propagates into it."
+
+- from: cause-storm-runoff
+  to: sig-ramp-recession
+  rel: causes
+  confidence: established
+  note: "Fast rise driven by rainfall input, slow recession governed by catchment drainage."
+
+- from: cause-storm-runoff
+  to: sig-hysteresis
+  rel: causes
+  confidence: established
+  note: "Rising limb carries more sediment than the falling limb at the same discharge."
+
+- from: cause-storm-runoff
+  to: sig-dropout
+  rel: causes
+  confidence: typical
+  note: "Power failures, telemetry loss, and sensor burial cluster in storms — gaps are not missing at random."
+
+- from: cause-storm-runoff
+  to: sig-clipping
+  rel: causes
+  confidence: typical
+  note: "Turbidity sensors saturate at storm peaks, censoring exactly the data you need."
+
+- from: cause-turnover
+  to: sig-step-change
+  rel: causes
+  confidence: established
+  note: "Surface DO can fall by several mg/L within hours as anoxic bottom water is mixed up."
+
+- from: cause-algal-bloom
+  to: sig-diel-cycle
+  rel: causes
+  confidence: established
+  note: "Increasing DO and pH diel amplitude is the earliest robust bloom indicator."
+
+- from: cause-bloom-crash
+  to: sig-diel-cycle
+  rel: causes
+  confidence: established
+  note: "Amplitude collapse at high biomass. Counterintuitively an emergency, not a stabilisation."
+
+- from: cause-salinity-intrusion
+  to: sig-step-change
+  rel: causes
+  confidence: established
+  note: "Conductivity steps on the flood tide, often by orders of magnitude."
+
+- from: cause-salinity-intrusion
+  to: sig-diel-cycle
+  rel: causes
+  confidence: established
+  note: "Tidal periodicity dominates the record and must be removed with harmonic terms."
+
+- from: cause-cso
+  to: sig-ramp-recession
+  rel: causes
+  confidence: typical
+  note: "Flow rises with rainfall then recedes; influent strength moves inversely."
+
+- from: cause-industrial-slug
+  to: sig-step-change
+  rel: causes
+  confidence: typical
+  note: "Near-rectangular pulse. Distinguished from a sensor step by multi-channel coherence and by returning."
+
+- from: cause-biofouling
+  to: sig-drift
+  rel: causes
+  confidence: established
+  note: "Slow monotonic drift with a known sign per sensor type."
+
+- from: cause-biofouling
+  to: sig-sawtooth
+  rel: causes
+  confidence: established
+  note: "Drift resets at each service visit. This pattern is close to a proof of instrument origin."
+
+- from: cause-biofouling
+  to: sig-flatline
+  rel: causes
+  confidence: typical
+  note: "Fouled membranes and blocked reference junctions damp the signal and collapse diel amplitude."
+
+- from: cause-calibration-event
+  to: sig-step-change
+  rel: causes
+  confidence: established
+  note: "The most common single cause of an unexplained step. Check the maintenance log first."
+
+- from: cause-calibration-event
+  to: sig-sawtooth
+  rel: causes
+  confidence: established
+  note: "Each adjustment resets accumulated drift, creating the reset edge of the sawtooth."
+
+- from: cause-calibration-event
+  to: sig-dropout
+  rel: causes
+  confidence: typical
+  note: "Sensors removed for servicing continue logging in air, producing impossible values at the edges."
+
+- from: cause-pump-start
+  to: sig-pressure-transient
+  rel: causes
+  confidence: established
+  note: "Uncontrolled trips produce the most severe transients, often with check valve slam."
+
+- from: cause-pump-start
+  to: sig-step-change
+  rel: causes
+  confidence: established
+  note: "Pressure and flow step together at the moment of state change."
+
+- from: cause-pump-start
+  to: sig-ramp-recession
+  rel: causes
+  confidence: typical
+  note: "Sediment scoured by the velocity change gives a delayed turbidity pulse that decays."
+
+- from: cause-valve-closure
+  to: sig-pressure-transient
+  rel: causes
+  confidence: established
+  note: "Closure faster than the pipe's characteristic period produces the full Joukowsky head rise."
+
+- from: cause-valve-closure
+  to: sig-step-change
+  rel: causes
+  confidence: established
+  note: "Opposite-sign pressure step either side of the valve is the diagnostic."
+
+- from: cause-main-break
+  to: sig-step-change
+  rel: causes
+  confidence: established
+  note: "Pressure down with flow up simultaneously is the burst signature."
+
+- from: cause-biofilter-breakthrough
+  to: sig-ramp-recession
+  rel: causes
+  confidence: established
+  note: "Ammonia rises then recovers as the biofilter catches up; nitrite follows with a lag."
+
+- from: cause-toxic-shock
+  to: sig-step-change
+  rel: causes
+  confidence: typical
+  note: "Brief chemical pulse, then a delayed ammonium rise over hours as nitrification fails."
+
+- from: cause-sludge-bulking
+  to: sig-drift
+  rel: causes
+  confidence: typical
+  note: "Slow-onset regime change over days to weeks; no single sample is anomalous."
+
+- from: cause-snowmelt-roadsalt
+  to: sig-step-change
+  rel: causes
+  confidence: typical
+  note: "Conductivity rises during a melt event while turbidity stays flat — the inverse of a normal storm."
+
+- from: cause-thermal-discharge
+  to: sig-step-change
+  rel: causes
+  confidence: established
+  note: "Temperature steps on an industrial schedule rather than a weather pattern."
+
+- from: cause-sediment-resuspension
+  to: sig-ramp-recession
+  rel: causes
+  confidence: typical
+  note: "Turbidity rises with wind or velocity then settles; conductivity is untouched."
+
+- from: cause-aeration-failure
+  to: sig-ramp-recession
+  rel: causes
+  confidence: established
+  note: "DO falls at a near-constant rate whose slope directly measures the system's oxygen demand."
+
+- from: cause-aeration-failure
+  to: sig-flatline
+  rel: causes
+  confidence: typical
+  note: "Loss of the aeration-driven diel cycle in systems where aeration rather than photosynthesis dominates."
+
+- from: cause-groundwater-inflow
+  to: sig-flatline
+  rel: causes
+  confidence: typical
+  note: "Groundwater is identified by the stability of its signature, not by any particular value."
+
+- from: sig-step-change
+  to: cause-calibration-event
+  rel: indicates
+  confidence: established
+  note: "Highest prior for a single-channel step with no corroborating movement elsewhere."
+
+- from: sig-step-change
+  to: cause-industrial-slug
+  rel: indicates
+  confidence: typical
+  note: "When multiple channels move coherently and later return to baseline."
+
+- from: sig-step-change
+  to: cause-main-break
+  rel: indicates
+  confidence: typical
+  note: "When pressure falls while flow rises, at multiple gauges."
+
+- from: sig-step-change
+  to: cause-turnover
+  rel: indicates
+  confidence: established
+  note: "When the temperature profile collapses and surface DO drops together."
+
+- from: sig-spike
+  to: cause-biofouling
+  rel: indicates
+  confidence: typical
+  note: "Bubbles on an optical face give sharp upward DO and turbidity spikes."
+
+- from: sig-pressure-transient
+  to: cause-pump-start
+  rel: indicates
+  confidence: established
+  note: "Pump trip on power failure is the most common source of severe transients."
+
+- from: sig-pressure-transient
+  to: cause-valve-closure
+  rel: indicates
+  confidence: established
+  note: "Fast valve operation; oscillation period relates to pipe length and wave speed."
+
+- from: sig-drift
+  to: cause-biofouling
+  rel: indicates
+  confidence: established
+  note: "Especially when the sign matches the sensor's known fouling direction."
+
+- from: sig-sawtooth
+  to: cause-biofouling
+  rel: indicates
+  confidence: established
+  note: "Near-conclusive when the reset edges align with the service log."
+
+- from: sig-flatline
+  to: cause-calibration-event
+  rel: indicates
+  confidence: typical
+  note: "A sensor pulled for service, or a logger holding the last good value."
+
+- from: sig-diel-cycle
+  to: cause-algal-bloom
+  rel: indicates
+  confidence: established
+  note: "Growing DO and pH amplitude tracks accumulating algal biomass."
+
+- from: sig-hysteresis
+  to: cause-storm-runoff
+  rel: indicates
+  confidence: established
+  note: "Clockwise loops indicate a supply-limited catchment flushing early."
+
+- from: sig-clipping
+  to: cause-storm-runoff
+  rel: indicates
+  confidence: typical
+  note: "Range saturation clusters at event peaks, censoring the extremes."
+
+- from: sig-noise-burst
+  to: cause-calibration-event
+  rel: indicates
+  confidence: typical
+  note: "Water ingress at a connector after a site visit is a common source."
+
+- from: cause-storm-runoff
+  to: ctx-river-stream
+  rel: applies_to
+  confidence: established
+
+- from: cause-storm-runoff
+  to: ctx-surface-water
+  rel: applies_to
+  confidence: established
+
+- from: cause-storm-runoff
+  to: ctx-sewer-network
+  rel: applies_to
+  confidence: established
+
+- from: cause-turnover
+  to: ctx-lake-reservoir
+  rel: applies_to
+  confidence: established
+
+- from: cause-turnover
+  to: ctx-pond-aquaculture
+  rel: applies_to
+  confidence: established
+  note: "A cold rain on a warm night is the classic pond turnover trigger."
+
+- from: cause-algal-bloom
+  to: ctx-lake-reservoir
+  rel: applies_to
+  confidence: established
+
+- from: cause-algal-bloom
+  to: ctx-pond-aquaculture
+  rel: applies_to
+  confidence: established
+
+- from: cause-algal-bloom
+  to: ctx-marine-cage
+  rel: applies_to
+  confidence: established
+  note: "Here the bloom usually arrives on a current rather than developing in place."
+
+- from: cause-bloom-crash
+  to: ctx-pond-aquaculture
+  rel: applies_to
+  confidence: established
+  note: "The most dangerous transition in pond aquaculture."
+
+- from: cause-salinity-intrusion
+  to: ctx-estuary
+  rel: applies_to
+  confidence: established
+
+- from: cause-salinity-intrusion
+  to: ctx-marine-cage
+  rel: applies_to
+  confidence: typical
+
+- from: cause-cso
+  to: ctx-sewer-network
+  rel: applies_to
+  confidence: established
+
+- from: cause-cso
+  to: ctx-wastewater
+  rel: applies_to
+  confidence: established
+
+- from: cause-industrial-slug
+  to: ctx-industrial-effluent
+  rel: applies_to
+  confidence: established
+
+- from: cause-industrial-slug
+  to: ctx-wwtp-activated-sludge
+  rel: applies_to
+  confidence: established
+
+- from: cause-biofouling
+  to: ctx-marine-cage
+  rel: applies_to
+  confidence: established
+  note: "Marine deployment fouls optical windows faster than any freshwater context."
+
+- from: cause-biofouling
+  to: ctx-surface-water
+  rel: applies_to
+  confidence: established
+
+- from: cause-pump-start
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: established
+
+- from: cause-pump-start
+  to: ctx-ras
+  rel: applies_to
+  confidence: established
+
+- from: cause-valve-closure
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: established
+
+- from: cause-main-break
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: established
+
+- from: cause-biofilter-breakthrough
+  to: ctx-ras
+  rel: applies_to
+  confidence: established
+
+- from: cause-toxic-shock
+  to: ctx-wwtp-activated-sludge
+  rel: applies_to
+  confidence: established
+
+- from: cause-sludge-bulking
+  to: ctx-wwtp-activated-sludge
+  rel: applies_to
+  confidence: established
+
+- from: cause-snowmelt-roadsalt
+  to: ctx-river-stream
+  rel: applies_to
+  confidence: typical
+
+- from: cause-thermal-discharge
+  to: ctx-river-stream
+  rel: applies_to
+  confidence: established
+
+- from: cause-sediment-resuspension
+  to: ctx-lake-reservoir
+  rel: applies_to
+  confidence: typical
+
+- from: cause-sediment-resuspension
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: typical
+  note: "Flow reversal is the leading cause of customer discoloration complaints."
+
+- from: cause-aeration-failure
+  to: ctx-ras
+  rel: applies_to
+  confidence: established
+  note: "Time to a critical DO threshold can be under an hour at commercial density."
+
+- from: cause-aeration-failure
+  to: ctx-pond-aquaculture
+  rel: applies_to
+  confidence: established
+
+- from: cause-groundwater-inflow
+  to: ctx-sewer-network
+  rel: applies_to
+  confidence: established
+  note: "Influent temperature distinguishes infiltration from stormwater inflow."
+
+- from: cause-groundwater-inflow
+  to: ctx-river-stream
+  rel: applies_to
+  confidence: typical
+
+- from: ctx-river-stream
+  to: ctx-surface-water
+  rel: applies_to
+  confidence: established
+
+- from: ctx-lake-reservoir
+  to: ctx-surface-water
+  rel: applies_to
+  confidence: established
+
+- from: ctx-estuary
+  to: ctx-surface-water
+  rel: applies_to
+  confidence: established
+
+- from: ctx-wwtp-activated-sludge
+  to: ctx-wastewater
+  rel: applies_to
+  confidence: established
+
+- from: ctx-sewer-network
+  to: ctx-wastewater
+  rel: applies_to
+  confidence: established
+
+- from: ctx-industrial-effluent
+  to: ctx-wastewater
+  rel: applies_to
+  confidence: established
+
+- from: ctx-pond-aquaculture
+  to: ctx-aquaculture
+  rel: applies_to
+  confidence: established
+
+- from: ctx-ras
+  to: ctx-aquaculture
+  rel: applies_to
+  confidence: established
+
+- from: ctx-marine-cage
+  to: ctx-aquaculture
+  rel: applies_to
+  confidence: established
+
+- from: param-do
+  to: ctx-aquaculture
+  rel: applies_to
+  confidence: established
+  note: "The master variable. Daily minimum, not daily mean, is what matters."
+
+- from: param-do
+  to: ctx-pond-aquaculture
+  rel: applies_to
+  confidence: established
+
+- from: param-orp
+  to: ctx-wwtp-activated-sludge
+  rel: applies_to
+  confidence: established
+  note: "Identifies which microbial regime is actually running."
+
+- from: param-ammonium
+  to: ctx-wwtp-activated-sludge
+  rel: applies_to
+  confidence: established
+
+- from: param-ammonium
+  to: ctx-ras
+  rel: applies_to
+  confidence: established
+
+- from: param-nitrite
+  to: ctx-ras
+  rel: applies_to
+  confidence: established
+
+- from: param-co2
+  to: ctx-ras
+  rel: applies_to
+  confidence: established
+  note: "Oxygen being fine does not mean gas exchange is fine."
+
+- from: param-pressure
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: established
+
+- from: param-level
+  to: ctx-sewer-network
+  rel: applies_to
+  confidence: established
+
+- from: param-h2s
+  to: ctx-sewer-network
+  rel: applies_to
+  confidence: established
+
+- from: param-turbidity
+  to: ctx-river-stream
+  rel: applies_to
+  confidence: established
+
+- from: param-conductivity
+  to: ctx-estuary
+  rel: applies_to
+  confidence: established
+  note: "Primarily a tidal phase indicator at a fixed estuarine station."
+
+- from: param-chlorophyll
+  to: ctx-lake-reservoir
+  rel: applies_to
+  confidence: established
+
+- from: param-phycocyanin
+  to: ctx-lake-reservoir
+  rel: applies_to
+  confidence: established
+
+- from: param-chlorine-residual
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: established
+
+- from: param-tss
+  to: ctx-wwtp-activated-sludge
+  rel: applies_to
+  confidence: established
+  note: "MLSS is a biomass inventory, not a pollutant."
+
+- from: param-flow
+  to: ctx-river-stream
+  rel: applies_to
+  confidence: established
+  note: "The single highest-value feature to add to any surface-water model."
+
+- from: cause-biofouling
+  to: sens-nephelometric-turbidity
+  rel: causes
+  confidence: established
+  note: "Biofilm scatters light, so fouling drives turbidity readings up."
+
+- from: cause-biofouling
+  to: sens-optical-do
+  rel: causes
+  confidence: established
+  note: "Biofilm consumes oxygen at the sensing face, so fouling drives DO readings down."
+
+- from: cause-biofouling
+  to: sens-fluorometer
+  rel: causes
+  confidence: established
+  note: "Window attenuation drives fluorescence readings down."
+
+- from: cause-biofouling
+  to: sens-ph-glass
+  rel: causes
+  confidence: established
+  note: "Reference junction blockage causes sluggish response and loss of amplitude."
+
+- from: cause-biofouling
+  to: sens-uv-spectrophotometer
+  rel: causes
+  confidence: established
+  note: "Broadband absorbance offset that the fitting routine may absorb into the CDOM term."
+
+- from: sens-antifouling
+  to: cause-biofouling
+  rel: constrains
+  confidence: typical
+  note: "Converts unbounded drift into a bounded periodic process, which is what makes it modellable."
+
+- from: sens-antifouling
+  to: sig-spike
+  rel: causes
+  confidence: typical
+  note: "Each wiper pass crosses the optical path, producing a repeatable spike at the wiper interval."
+
+- from: sens-antifouling
+  to: sig-sawtooth
+  rel: causes
+  confidence: typical
+  note: "A fine-scale sawtooth at the wiper interval superimposed on the coarse service-interval one."
+
+- from: sens-clark-do
+  to: sens-optical-do
+  rel: see_also
+  confidence: established
+  note: "The transition between them produces an instrumental step in multi-decade DO records."
+
+- from: sens-conductivity-cell
+  to: sig-drift
+  rel: constrains
+  confidence: established
+  note: "Very low drift makes EC the reference channel for diagnosing other sensors."
+
+- from: sens-pressure-transducer
+  to: pit-aliasing
+  rel: constrains
+  confidence: established
+  note: "The transducer responds in sub-milliseconds; the logger interval decides what you can see."
+
+- from: sens-ultrasonic-level
+  to: sig-clipping
+  rel: causes
+  confidence: typical
+  note: "The blanking distance creates a ceiling at exactly peak level."
+
+- from: sens-em-flowmeter
+  to: sig-drift
+  rel: causes
+  confidence: typical
+  note: "Meters drift and under-read rather than failing to zero; detect by mass balance."
+
+- from: sens-ise
+  to: sig-drift
+  rel: causes
+  confidence: typical
+  note: "ISE drift is meaningful within days to weeks, which makes days-since-calibration a strong feature."
+
+- from: sens-uv-spectrophotometer
+  to: param-turbidity
+  rel: confounds
+  confidence: established
+  note: "Accuracy degrades as turbidity rises, which is exactly when nutrient flux matters most."
+
+- from: pit-maintenance-leak
+  to: cause-biofouling
+  rel: indicates
+  confidence: established
+  note: "Uncorrected fouling drift becomes the strongest signal in the dataset."
+
+- from: pit-maintenance-leak
+  to: meth-drift-correction
+  rel: constrains
+  confidence: established
+  note: "Correcting the record is the prerequisite, not an optional refinement."
+
+- from: pit-controller-confound
+  to: ctx-wwtp-activated-sludge
+  rel: applies_to
+  confidence: established
+  note: "A well-tuned controller hides the disturbance in the controlled variable."
+
+- from: pit-controller-confound
+  to: ctx-ras
+  rel: applies_to
+  confidence: typical
+
+- from: pit-controller-confound
+  to: cause-toxic-shock
+  rel: see_also
+  confidence: typical
+  note: "Blower power is a more sensitive shock indicator than DO under closed-loop control."
+
+- from: pit-aliasing
+  to: sig-pressure-transient
+  rel: constrains
+  confidence: established
+  note: "At 15-minute logging, transients are invisible regardless of model."
+
+- from: pit-aliasing
+  to: param-pressure
+  rel: applies_to
+  confidence: established
+
+- from: pit-unit-drift
+  to: sig-step-change
+  rel: causes
+  confidence: established
+  note: "Method and unit changes put steps in long records that look like environmental trends."
+
+- from: pit-unit-drift
+  to: std-iso7027
+  rel: see_also
+  confidence: established
+  note: "NTU and FNU are not interchangeable, especially in coloured water."
+
+- from: pit-unit-drift
+  to: sens-clark-do
+  rel: see_also
+  confidence: established
+  note: "The membrane-to-optical transition produces an apparent step increase in DO."
+
+- from: pit-overfiltering
+  to: sig-spike
+  rel: constrains
+  confidence: typical
+  note: "Blanket spike removal deletes the real short-lived events you built the system to detect."
+
+- from: pit-overfiltering
+  to: sig-clipping
+  rel: see_also
+  confidence: typical
+  note: "Upstream QA range checks may already have deleted your extremes."
+
+- from: pit-temporal-leakage
+  to: meth-validation
+  rel: constrains
+  confidence: established
+  note: "Random splits on autocorrelated series produce fantasy scores."
+
+- from: pit-temporal-leakage
+  to: data-usgs-iv
+  rel: applies_to
+  confidence: established
+  note: "Approved records are retrospectively drift-corrected using future service visits."
+
+- from: pit-imbalance
+  to: meth-anomaly-detection
+  rel: constrains
+  confidence: established
+  note: "Score at event level and report alarms per week, not accuracy or ROC-AUC."
+
+- from: pit-imbalance
+  to: meth-asymmetric-loss
+  rel: see_also
+  confidence: typical
+
+- from: pit-station-transfer
+  to: meth-surrogate-regression
+  rel: constrains
+  confidence: established
+  note: "Turbidity-to-TSS relationships are site-specific and must be fitted locally."
+
+- from: pit-station-transfer
+  to: sens-orp-electrode
+  rel: see_also
+  confidence: established
+  note: "Mixed potential and reference differences make cross-site ORP modelling unsound."
+
+- from: pit-nonstationarity
+  to: meth-validation
+  rel: constrains
+  confidence: typical
+  note: "Commit to a re-validation date at deployment, not after public failure."
+
+- from: pit-derived-features
+  to: param-salinity
+  rel: applies_to
+  confidence: established
+  note: "Salinity carries no information beyond conductivity, temperature and pressure."
+
+- from: pit-derived-features
+  to: param-tss
+  rel: applies_to
+  confidence: established
+
+- from: pit-derived-features
+  to: meth-saturation-transform
+  rel: see_also
+  confidence: established
+  note: "The distinction is whether a transform adds mechanism or merely re-expresses the numbers."
+
+- from: meth-saturation-transform
+  to: param-do
+  rel: applies_to
+  confidence: established
+  note: "Divides out solubility physics, leaving the metabolic residual."
+
+- from: meth-saturation-transform
+  to: param-temperature
+  rel: applies_to
+  confidence: established
+
+- from: meth-saturation-transform
+  to: cause-thermal-discharge
+  rel: detected_by
+  confidence: established
+  note: "If mg/L falls but percent saturation is flat, the effect is pure solubility."
+
+- from: meth-cross-parameter-check
+  to: sig-drift
+  rel: detected_by
+  confidence: typical
+  note: "The primary tool for separating instrument drift from environmental change."
+
+- from: meth-cross-parameter-check
+  to: sig-step-change
+  rel: detected_by
+  confidence: typical
+
+- from: meth-cross-parameter-check
+  to: param-conductivity
+  rel: applies_to
+  confidence: established
+  note: "EC's low drift makes it the anchor of the consistency table."
+
+- from: meth-cross-parameter-check
+  to: meth-multivariate-residual
+  rel: see_also
+  confidence: typical
+  note: "The statistical formalisation of the manual rule table."
+
+- from: meth-drift-correction
+  to: sig-sawtooth
+  rel: applies_to
+  confidence: established
+  note: "Distributes the observed correction across each service interval."
+
+- from: meth-drift-correction
+  to: std-usgs-tm1d3
+  rel: see_also
+  confidence: established
+  note: "The published procedure this method follows."
+
+- from: meth-changepoint
+  to: sig-step-change
+  rel: detected_by
+  confidence: established
+
+- from: meth-changepoint
+  to: param-orp
+  rel: applies_to
+  confidence: established
+  note: "The nitrate knee and ammonia valley are slope changes, not level changes."
+
+- from: meth-changepoint
+  to: std-orp-bands
+  rel: see_also
+  confidence: typical
+
+- from: meth-anomaly-detection
+  to: sig-spike
+  rel: applies_to
+  confidence: typical
+  note: "Point anomalies need robust local statistics; most are artifacts."
+
+- from: meth-anomaly-detection
+  to: data-batadal
+  rel: see_also
+  confidence: established
+  note: "A cheap and sobering benchmark before deploying."
+
+- from: meth-multivariate-residual
+  to: data-batadal
+  rel: see_also
+  confidence: established
+  note: "Concealment attacks defeat single-channel monitoring entirely."
+
+- from: meth-multivariate-residual
+  to: sig-flatline
+  rel: detected_by
+  confidence: typical
+  note: "Detects and localises single-channel faults in one step."
+
+- from: meth-asymmetric-loss
+  to: param-do
+  rel: applies_to
+  confidence: established
+  note: "Harm is threshold-shaped, so symmetric loss optimises for the wrong thing."
+
+- from: meth-asymmetric-loss
+  to: ctx-pond-aquaculture
+  rel: applies_to
+  confidence: established
+
+- from: meth-asymmetric-loss
+  to: meth-quantile-forecast
+  rel: see_also
+  confidence: typical
+  note: "Pinball loss is inherently asymmetric and yields an interval for free."
+
+- from: meth-quantile-forecast
+  to: sig-dropout
+  rel: applies_to
+  confidence: typical
+  note: "Uncertainty must widen across gaps rather than being imputed away."
+
+- from: meth-state-space
+  to: sig-dropout
+  rel: applies_to
+  confidence: established
+  note: "Propagates state through gaps and widens uncertainty, with no imputation."
+
+- from: meth-state-space
+  to: meth-drift-correction
+  rel: see_also
+  confidence: typical
+  note: "Drift can be carried as a state and estimated online."
+
+- from: meth-state-space
+  to: start-signal-anatomy
+  rel: applies_to
+  confidence: established
+  note: "Formalises the true-state versus measurement distinction."
+
+- from: meth-sequence-models
+  to: pit-temporal-leakage
+  rel: constrains
+  confidence: established
+  note: "Flexible models plus autocorrelated data plus random splits equals meaningless scores."
+
+- from: meth-sequence-models
+  to: meth-feature-engineering
+  rel: see_also
+  confidence: typical
+  note: "Encode known physics as features even when using a sequence model."
+
+- from: meth-feature-engineering
+  to: sig-diel-cycle
+  rel: applies_to
+  confidence: established
+  note: "Rolling 24-hour range is the diel amplitude, one of the most informative derived features."
+
+- from: meth-feature-engineering
+  to: sig-hysteresis
+  rel: applies_to
+  confidence: established
+  note: "Event-phase features are what let a model represent a loop."
+
+- from: meth-feature-engineering
+  to: cause-storm-runoff
+  rel: applies_to
+  confidence: established
+  note: "Antecedent dry period is cheap and consistently strong."
+
+- from: meth-validation
+  to: pit-imbalance
+  rel: constrains
+  confidence: established
+
+- from: meth-validation
+  to: pit-station-transfer
+  rel: constrains
+  confidence: typical
+  note: "Leave-one-site-out is required to claim transferability."
+
+- from: meth-surrogate-regression
+  to: param-tss
+  rel: applies_to
+  confidence: established
+
+- from: meth-surrogate-regression
+  to: param-turbidity
+  rel: applies_to
+  confidence: established
+
+- from: meth-surrogate-regression
+  to: data-wqp
+  rel: applies_to
+  confidence: typical
+  note: "Discrete laboratory samples are the reference data for fitting the surrogate."
+
+- from: meth-surrogate-regression
+  to: std-usgs-tm1d3
+  rel: see_also
+  confidence: established
+
+- from: data-usgs-iv
+  to: param-turbidity
+  rel: applies_to
+  confidence: established
+
+- from: data-usgs-iv
+  to: param-do
+  rel: applies_to
+  confidence: established
+
+- from: data-usgs-iv
+  to: param-flow
+  rel: applies_to
+  confidence: established
+
+- from: data-usgs-iv
+  to: ctx-river-stream
+  rel: applies_to
+  confidence: established
+
+- from: data-usgs-iv
+  to: data-usgs-newapi
+  rel: see_also
+  confidence: typical
+  note: "Check the newer endpoints before committing to the legacy service."
+
+- from: data-wqp
+  to: pit-unit-drift
+  rel: see_also
+  confidence: established
+  note: "Aggregated from hundreds of organisations with different methods and units."
+
+- from: data-ndbc
+  to: ctx-marine-cage
+  rel: applies_to
+  confidence: established
+  note: "Wind is the workhorse variable for coastal sites."
+
+- from: data-ndbc
+  to: data-weather
+  rel: see_also
+  confidence: established
+
+- from: data-copernicus
+  to: ctx-marine-cage
+  rel: applies_to
+  confidence: typical
+  note: "Regional products give advance warning of advected blooms."
+
+- from: data-copernicus
+  to: cause-algal-bloom
+  rel: applies_to
+  confidence: typical
+
+- from: data-batadal
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: established
+
+- from: data-leak-benchmarks
+  to: cause-main-break
+  rel: applies_to
+  confidence: established
+
+- from: data-leak-benchmarks
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: established
+
+- from: data-weather
+  to: cause-storm-runoff
+  rel: applies_to
+  confidence: established
+  note: "A surface-water model without rainfall is ignoring the system's forcing."
+
+- from: data-weather
+  to: ctx-pond-aquaculture
+  rel: applies_to
+  confidence: established
+  note: "Cloud cover and wind set the overnight oxygen budget."
+
+- from: data-eu-portals
+  to: data-wqp
+  rel: see_also
+  confidence: typical
+
+- from: data-your-own
+  to: meth-feature-engineering
+  rel: applies_to
+  confidence: typical
+  note: "What you log now determines what is possible later."
+
+- from: data-your-own
+  to: cause-calibration-event
+  rel: applies_to
+  confidence: established
+  note: "Maintenance records are usually the highest-return first step in a project."
+
+- from: data-your-own
+  to: pit-controller-confound
+  rel: applies_to
+  confidence: typical
+  note: "Logging setpoints and actuator state is what lets a model separate control from process."
+
+- from: std-swtr
+  to: param-turbidity
+  rel: constrains
+  confidence: established
+  note: "0.3 NTU in 95 percent of monthly measurements, never above 1 NTU, for conventional filtration."
+
+- from: std-swtr
+  to: ctx-distribution-network
+  rel: applies_to
+  confidence: established
+
+- from: std-npdwr
+  to: param-chlorine-residual
+  rel: constrains
+  confidence: established
+  note: "Chlorine MRDL is 4.0 mg/L as a running annual average."
+
+- from: std-npdwr
+  to: std-swtr
+  rel: see_also
+  confidence: established
+
+- from: std-who-gdwq
+  to: std-npdwr
+  rel: see_also
+  confidence: established
+  note: "Different derivation methods produce different guideline values in some cases."
+
+- from: std-iso7027
+  to: param-turbidity
+  rel: constrains
+  confidence: established
+  note: "860 nm infrared source reporting FNU, versus white light reporting NTU."
+
+- from: std-usgs-tm1d3
+  to: meth-drift-correction
+  rel: constrains
+  confidence: established
+
+- from: std-usgs-tm1d3
+  to: sig-sawtooth
+  rel: see_also
+  confidence: established
+
+- from: std-usgs-tm1d3
+  to: data-usgs-iv
+  rel: applies_to
+  confidence: established
+  note: "The procedures behind the published records."
+
+- from: std-do-criteria
+  to: param-do
+  rel: constrains
+  confidence: typical
+  note: "Species-, life-stage-, temperature-, and duration-dependent. Priors, not constants."
+
+- from: std-do-criteria
+  to: ctx-pond-aquaculture
+  rel: applies_to
+  confidence: typical
+
+- from: std-orp-bands
+  to: param-orp
+  rel: constrains
+  confidence: typical
+  note: "Useful as starting priors; must be established empirically per plant."
+
+- from: std-orp-bands
+  to: ctx-wwtp-activated-sludge
+  rel: applies_to
+  confidence: typical
+
+- from: start-how-to-read
+  to: start-signal-anatomy
+  rel: see_also
+  confidence: established
+
+- from: start-signal-anatomy
+  to: start-causal-stance
+  rel: see_also
+  confidence: established
+
+- from: start-causal-stance
+  to: meth-saturation-transform
+  rel: see_also
+  confidence: established
+  note: "Encode known mechanisms as structure rather than data to be discovered."
+
+- from: start-signal-anatomy
+  to: pit-aliasing
+  rel: see_also
+  confidence: established
+
+- from: start-signal-anatomy
+  to: meth-cross-parameter-check
+  rel: see_also
+  confidence: typical
+
+- from: start-extending
+  to: start-how-to-read
+  rel: see_also
+  confidence: established

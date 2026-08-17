@@ -1,0 +1,198 @@
+# Citation registry.
+# Every factual claim in a node or edge should reference one or more of these ids.
+# Add a new source by appending a key here, then cite it as `sources: [my-key]`.
+
+usgs-tm1d3:
+  title: "Guidelines and Standard Procedures for Continuous Water-Quality Monitors: Station Operation, Record Computation, and Data Reporting"
+  publisher: "U.S. Geological Survey, Techniques and Methods 1-D3"
+  year: 2006
+  url: "https://doi.org/10.3133/tm1D3"
+  note: "The canonical operating manual for continuous WQ monitors: fouling/drift correction, data rating, service intervals."
+
+usgs-tm1d5:
+  title: "Guidelines and Procedures for Computing Time-Series Suspended-Sediment Concentrations and Loads from In-Stream Turbidity-Sensor and Streamflow Data"
+  publisher: "U.S. Geological Survey, Techniques and Methods 1-D5"
+  year: 2016
+  url: "https://pubs.usgs.gov/publication/tm1D5"
+
+usgs-a6-do:
+  title: "National Field Manual, Chapter A6.2 — Dissolved Oxygen (version 3.0)"
+  publisher: "U.S. Geological Survey, TWRI 9-A6"
+  year: 2006
+  url: "https://pubs.usgs.gov/twri/twri9a6/twri9a62/twri9a6_6.2_ver3.pdf"
+
+usgs-wsc-do:
+  title: "Dissolved Oxygen and Water"
+  publisher: "U.S. Geological Survey Water Science School"
+  url: "https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water"
+
+usgs-wsc-turbidity:
+  title: "Turbidity and Water"
+  publisher: "U.S. Geological Survey Water Science School"
+  url: "https://www.usgs.gov/water-science-school/science/turbidity-and-water"
+
+usgs-wsc-ph:
+  title: "pH and Water"
+  publisher: "U.S. Geological Survey Water Science School"
+  url: "https://www.usgs.gov/water-science-school/science/ph-and-water"
+
+usgs-wsc-conductivity:
+  title: "Conductivity, Electrical Conductance and Water"
+  publisher: "U.S. Geological Survey Water Science School"
+  url: "https://www.usgs.gov/special-topics/water-science-school/science/conductivity-electrical-conductance-and-water"
+
+usgs-wsc-temperature:
+  title: "Temperature and Water"
+  publisher: "U.S. Geological Survey Water Science School"
+  url: "https://www.usgs.gov/special-topics/water-science-school/science/temperature-and-water"
+
+usgs-ofr2016-1014:
+  title: "The Effect of Suspended Sediment and Color on Ultraviolet Nitrate Sensor Measurements"
+  publisher: "U.S. Geological Survey, Open-File Report 2016-1014"
+  year: 2016
+  url: "https://pubs.usgs.gov/of/2016/1014/ofr20161014.pdf"
+
+usgs-habs:
+  title: "NWQP Research on Harmful Algal Blooms (HABs)"
+  publisher: "U.S. Geological Survey, National Water Quality Program"
+  url: "https://www.usgs.gov/mission-areas/water-resources/science/nwqp-research-harmful-algal-blooms-habs"
+
+snyder-2018:
+  title: "An Evaluation of Nitrate, fDOM, and Turbidity Sensors in New Hampshire Streams"
+  publisher: "Water Resources Research 54(4), Snyder et al."
+  year: 2018
+  url: "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017WR020678"
+
+epa-npdwr:
+  title: "National Primary Drinking Water Regulations"
+  publisher: "U.S. Environmental Protection Agency"
+  url: "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+
+epa-swtr:
+  title: "Surface Water Treatment Rules"
+  publisher: "U.S. Environmental Protection Agency"
+  url: "https://www.epa.gov/dwreginfo/surface-water-treatment-rules"
+
+epa-swtr-turbidity-gm:
+  title: "Surface Water Treatment Rule Turbidity Guidance Manual"
+  publisher: "U.S. Environmental Protection Agency"
+  url: "https://www.epa.gov/sites/default/files/2020-06/documents/swtr_turbidity_gm_final_508.pdf"
+
+epa-method-180-1:
+  title: "Method 180.1: Determination of Turbidity by Nephelometry, Rev. 2.0"
+  publisher: "U.S. Environmental Protection Agency"
+  year: 1993
+  url: "https://www.epa.gov/sites/default/files/2015-08/documents/method_180-1_1993.pdf"
+
+epa-cyanohabs:
+  title: "Cyanobacterial Harmful Algal Blooms (CyanoHABs) in Water Bodies"
+  publisher: "U.S. Environmental Protection Agency"
+  url: "https://www.epa.gov/cyanohabs"
+
+who-gdwq:
+  title: "Guidelines for Drinking-water Quality, 4th edition incorporating the first addendum"
+  publisher: "World Health Organization"
+  year: 2017
+  url: "https://www.who.int/publications/i/item/9789241549950"
+
+iso-7027:
+  title: "ISO 7027-1:2016 — Water quality: Determination of turbidity, Part 1 (quantitative methods)"
+  publisher: "International Organization for Standardization"
+  year: 2016
+  url: "https://www.iso.org/standard/62801.html"
+
+usgs-api-legacy:
+  title: "USGS Water Services — Instantaneous Values Service"
+  publisher: "U.S. Geological Survey"
+  url: "https://waterservices.usgs.gov/docs/instantaneous-values/"
+
+usgs-api-new:
+  title: "USGS Water Data APIs (OGC API, STAC, Water Quality API)"
+  publisher: "U.S. Geological Survey"
+  url: "https://api.waterdata.usgs.gov/docs/"
+
+wqp-docs:
+  title: "Water Quality Portal — Web Services Guide"
+  publisher: "USGS / EPA / NWQMC"
+  url: "https://www.waterqualitydata.us/webservices_documentation/"
+
+ndbc:
+  title: "National Data Buoy Center"
+  publisher: "NOAA"
+  url: "https://www.ndbc.noaa.gov/"
+
+copernicus-marine:
+  title: "Copernicus Marine Service"
+  publisher: "European Union / Mercator Ocean International"
+  url: "https://marine.copernicus.eu/"
+
+batadal:
+  title: "BATADAL — Battle of the Attack Detection Algorithms"
+  publisher: "BATADAL / ASCE JWRPM"
+  year: 2018
+  url: "https://www.batadal.net/"
+
+battledim:
+  title: "Dataset of BattLeDIM: Battle of the Leakage Detection and Isolation Methods"
+  publisher: "Vrachimis et al., Zenodo"
+  year: 2020
+  url: "https://zenodo.org/records/4017659"
+
+leakdb:
+  title: "LeakDB: A Benchmark Dataset for Leakage Diagnosis in Water Distribution Networks"
+  publisher: "Vrachimis et al., WDSA/CCWI 2018"
+  year: 2018
+  url: "https://ojs.library.queensu.ca/index.php/wdsa-ccw/article/download/12315/7911/23124"
+
+gsa-do-ponds:
+  title: "Dissolved Oxygen Concentrations in Pond Aquaculture"
+  publisher: "Global Seafood Alliance, Responsible Seafood Advocate (Claude E. Boyd)"
+  url: "https://www.globalseafood.org/advocate/dissolved-oxygen-concentrations-pond-aquaculture/"
+
+gsa-do-dynamics:
+  title: "Dissolved Oxygen Dynamics"
+  publisher: "Global Seafood Alliance, Responsible Seafood Advocate"
+  url: "https://www.globalseafood.org/advocate/dissolved-oxygen-dynamics/"
+
+gsa-do-respiration:
+  title: "Dissolved Oxygen Requirements in Aquatic Animal Respiration"
+  publisher: "Global Seafood Alliance, Responsible Seafood Advocate"
+  url: "https://www.globalseafood.org/advocate/dissolved-oxygen-requirements-in-aquatic-animal-respiration/"
+
+nsw-do:
+  title: "Monitoring Dissolved Oxygen"
+  publisher: "NSW Department of Primary Industries, Aquaculture Water Quality series"
+  url: "https://www.dpi.nsw.gov.au/dpi/fishing/aquaculture/resources/publications/water-quality/monitoring-disolved-oxygen"
+
+ysi-orp:
+  title: "ORP Management in Wastewater as an Indicator of Process Efficiency (Application Note A567)"
+  publisher: "YSI / Xylem"
+  url: "https://www.ysi.com/File%20Library/Documents/Application%20Notes/A567-ORP-Management-in-Wastewater-as-an-Indicator-of-Process-Efficiency.pdf"
+
+frwa-orp:
+  title: "Nitrogen Control in Wastewater Treatment Facilities using ORP"
+  publisher: "Florida Rural Water Association / DOE Better Buildings"
+  year: 2017
+  url: "https://betterbuildingssolutioncenter.energy.gov/sites/default/files/tools/FRWA_NitrogenControl_using_ORP.PDF"
+
+wet-orp-operator:
+  title: "What Every Operator Should Know About ORP"
+  publisher: "Clean Water Professionals (WET)"
+  url: "https://cleanwaterprofessionals.org/docs/WET_Operator_essentials_-_ORP_-_Jan_13.pdf"
+
+seabird-suna:
+  title: "SUNA V2 UV Nitrate Sensor"
+  publisher: "Sea-Bird Scientific"
+  url: "https://www.seabird.com/products/suna-v2"
+
+thingslog-transients:
+  title: "Understanding Water Hammers: A Guide to Transient Pressure Monitoring in Water Networks"
+  publisher: "ThingsLog"
+  year: 2025
+  url: "https://thingslog.com/blog/2025/02/04/understanding-water-hammers-a-guide-to-transient-pressure-monitoring-in-water-networks/"
+
+usgs-ofr-chimp:
+  title: "Continuous Water-Quality Records — Time Series Guidance"
+  publisher: "U.S. Geological Survey, Office of Surface Water"
+  year: 2019
+  url: "https://water.usgs.gov/osw/time-series-guidance/AAA_WQ.pdf"

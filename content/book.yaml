@@ -1,0 +1,91 @@
+# Chapter order and metadata for the book view.
+# Nodes are assigned to a chapter via their `chapter:` frontmatter field.
+# Within a chapter, nodes are ordered by their `order:` field, then by title.
+# To add a chapter: append an entry here and start using its id in node frontmatter.
+
+title: "Water Sensing: A Causal Knowledge Map"
+subtitle: "Parameters, sensors, signal signatures, and the real-world events behind them"
+version: "1.0"
+
+chapters:
+  - id: start
+    title: "Orientation"
+    blurb: "What this book is, how it is structured, and how to read a water time series."
+    color: "#7c8b9a"
+
+  - id: contexts
+    title: "Water Contexts"
+    blurb: "The three settings this book covers. Almost every fact downstream is context-dependent — the same signal means different things in a river, a treatment plant, and a shrimp pond."
+    color: "#4a90a4"
+
+  - id: parameters
+    title: "Parameters — What We Measure"
+    blurb: "The measurable quantities. Physics, drivers, typical ranges, and what each one is actually a proxy for."
+    color: "#2f7f6f"
+
+  - id: sensors
+    title: "Sensors — How We Measure"
+    blurb: "The instruments. Measurement principle, drift behaviour, fouling response, calibration needs, and characteristic failure modes."
+    color: "#8a6d3b"
+
+  - id: signatures
+    title: "Signal Signatures — Shapes in the Data"
+    blurb: "The core of this book. A catalogue of shapes a time series can take, and the ranked set of causes behind each one."
+    color: "#a4553f"
+
+  - id: causes
+    title: "Causes & Events — Why the Signal Moved"
+    blurb: "Real-world events, each with its multi-parameter fingerprint: what moves, in what order, on what timescale."
+    color: "#8b4f7d"
+
+  - id: pitfalls
+    title: "Pitfalls — Data Quality Traps"
+    blurb: "The ways water sensor data lies to models. Read this chapter before you trust a validation score."
+    color: "#a03d3d"
+
+  - id: methods
+    title: "Modeling & Prediction"
+    blurb: "Techniques that actually work on water sensor time series, and the conditions each one needs."
+    color: "#4a5f9e"
+
+  - id: datasets
+    title: "Data Sources & Catalogue"
+    blurb: "Open datasets, APIs, and benchmarks you can pull from, with access notes."
+    color: "#3f7a3f"
+
+  - id: standards
+    title: "Standards & Thresholds"
+    blurb: "Regulatory and procedural anchors. Useful as label definitions and as sanity bounds on model outputs."
+    color: "#6b6b6b"
+
+# Node type registry: controls graph colouring and legend labels.
+types:
+  context:   { label: "Context",   color: "#4a90a4" }
+  parameter: { label: "Parameter", color: "#2f7f6f" }
+  sensor:    { label: "Sensor",    color: "#8a6d3b" }
+  signature: { label: "Signature", color: "#a4553f" }
+  cause:     { label: "Cause",     color: "#8b4f7d" }
+  pitfall:   { label: "Pitfall",   color: "#a03d3d" }
+  method:    { label: "Method",    color: "#4a5f9e" }
+  dataset:   { label: "Dataset",   color: "#3f7a3f" }
+  standard:  { label: "Standard",  color: "#6b6b6b" }
+  guide:     { label: "Guide",     color: "#7c8b9a" }
+
+# Edge relation registry: controls graph edge styling and the "Connections" panel.
+relations:
+  measured_by:     { label: "is measured by",        inverse: "measures" }
+  causes:          { label: "causes",                inverse: "is caused by" }
+  indicates:       { label: "indicates",             inverse: "is indicated by" }
+  correlates_with: { label: "correlates with",       inverse: "correlates with", symmetric: true }
+  confounds:       { label: "confounds",             inverse: "is confounded by" }
+  precedes:        { label: "precedes",              inverse: "follows" }
+  applies_to:      { label: "applies to",            inverse: "involves" }
+  constrains:      { label: "constrains",            inverse: "is constrained by" }
+  detected_by:     { label: "is detected by",        inverse: "detects" }
+  see_also:        { label: "see also",              inverse: "see also", symmetric: true }
+
+# Confidence vocabulary shown as badges.
+confidence:
+  established: { label: "Established", note: "Physical law, regulation, or well-replicated published result." }
+  typical:     { label: "Typical",     note: "Commonly reported range or behaviour; varies by site and instrument." }
+  heuristic:   { label: "Heuristic",   note: "Practitioner rule of thumb. Useful prior, not evidence. Verify on your own data." }
